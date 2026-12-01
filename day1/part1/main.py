@@ -2,42 +2,31 @@ import sys
 
 
 def main():
-    location = 50
-    count = 0
+    result = 0
     inputFileName = "test-input.txt"
     if len(sys.argv) == 2 and sys.argv[1] == "full":
         inputFileName = "final-input.txt"
 
+    counts = {}
+
     with open(inputFileName, "r") as file:
         for line in file.readlines():
             print()
-            instruction = line.strip()
-            direction = instruction[0]
-            amount = int(instruction[1:])
-            print(direction)
-            print(amount)
+            containerId = int(line.strip())
+            print(containerId)
 
-            new_value = location
-            if direction == "L":
-                new_value = location - (amount % 100)
-                if new_value < 0:
-                    new_value = 100 + new_value
-                if new_value > 99:
-                    new_value = new_value - 99
+            if containerId in counts:
+                counts[containerId] += 1
+            else:
+                counts[containerId] = 1
 
-            if direction == "R":
-                new_value = location + (amount % 100)
-                if new_value < 0:
-                    new_value = 100 + new_value
-                if new_value > 99:
-                    new_value = new_value - 100
-
-            print(new_value)
-            location = new_value
-            if location == 0:
-                count += 1
-
-    print(f"ANSWER: {count}")
-
+    print(counts)
+    print(max(counts))
+    sorted_dict = dict(sorted(counts.items(), key=lambda item: item[1]))
+    print(sorted_dict)
+    print(list(sorted_dict.keys())[-3:])
+    top_three = list(sorted_dict.keys())[-3:]
+    result = top_three[0] * top_three[1] * top_three[2]
+    print(result)
 
 main()

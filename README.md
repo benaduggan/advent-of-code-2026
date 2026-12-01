@@ -1,2 +1,2 @@
-# advent-of-code-2025
-Advent of code 2025
+# advent-of-code-2026
+Advent of code 2026

@@ -1,13 +1,14 @@
 { pkgs ? import
     (fetchTarball {
-      name = "jpetrucciani-2025-12-04";
-      url = "https://github.com/jpetrucciani/nix/archive/c12d8df98f37d788e47a305901566bad77ca69d6.tar.gz";
-      sha256 = "0ffy7d0dhnw4j0zqwf4xgp77wbzswrdvi74y95paw60cvqi8qjvq";
+      # nixup: pin=jpetrucciani/nix;
+      name = "jpetrucciani-2026-12-01";
+      url = "https://github.com/jpetrucciani/nix/archive/e593698619d35cf8470be272120db942c8d5376d.tar.gz";
+      sha256 = "1k2prv4q056ydv9p3224fvimfp4js82pmd2hf1p7f0j2143fng1s";
     })
     { }
 }:
 let
-  name = "advent-of-code-2025";
+  name = "advent-of-code-2026";
 
   tools = with pkgs; {
     cli = [
@@ -16,7 +17,7 @@ let
     ];
     python = [
       ruff
-      (python313.withPackages (p: with p; [
+      (python3.withPackages (p: with p; [
         black
       ]))
     ];
